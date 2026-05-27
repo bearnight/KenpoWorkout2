@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KenpoWorkout.ViewModels"
+             x:Class="KenpoWorkout.Views.AboutPage"
+             x:DataType="vm:AboutViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#0D0D0D">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Hero -->
+            <VerticalStackLayout BackgroundColor="#16213E" Padding="20,28,20,24" Spacing="0">
+                <Border WidthRequest="52"
+                        HeightRequest="52"
+                        BackgroundColor="#FF6B35"
+                        HorizontalOptions="Start"
+                        Margin="0,0,0,14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Label Text="🥋"
+                           FontSize="26"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+                <Label Text="Kenpo Workout"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Text="Version 1.0  ·  .NET MAUI"
+                       FontSize="12"
+                       TextColor="#666666"
+                       Margin="0,4,0,0" />
+            </VerticalStackLayout>
+
+            <!-- Body -->
+            <VerticalStackLayout Padding="16,20" Spacing="0" BackgroundColor="#0D0D0D">
+
+                <!-- Stat cards -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,0,0,14">
+                    <Border Grid.Column="0" BackgroundColor="#181818" Stroke="#242424" StrokeThickness="1">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout Padding="14" Spacing="2">
+                            <Label Text="{Binding TechniqueCount}"
+                                   FontSize="28" FontAttributes="Bold" TextColor="#FF6B35" />
+                            <Label Text="Techniques" FontSize="12" TextColor="#555555" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#181818" Stroke="#242424" StrokeThickness="1">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout Padding="14" Spacing="2">
+                            <Label Text="{Binding BeltCount}"
+                                   FontSize="28" FontAttributes="Bold" TextColor="#FF6B35" />
+                            <Label Text="Belt levels" FontSize="12" TextColor="#555555" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- About card -->
+                <Border BackgroundColor="#181818" Stroke="#242424" StrokeThickness="1" Margin="0,0,0,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Padding="16" Spacing="8">
+                        <Label Text="ABOUT THIS APP" FontSize="11" FontAttributes="Bold"
+                               TextColor="#555555" CharacterSpacing="2" />
+                        <Label Text="A randomized Kenpo training companion. Cycle through techniques from Yellow, Orange, and Purple belt curricula on a timed 25-second workout loop."
+                               FontSize="13" TextColor="#999999" LineBreakMode="WordWrap" LineHeight="1.5" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- How to use card -->
+                <Border BackgroundColor="#181818" Stroke="#242424" StrokeThickness="1" Margin="0,0,0,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Padding="16" Spacing="10">
+                        <Label Text="HOW TO USE" FontSize="11" FontAttributes="Bold"
+                               TextColor="#555555" CharacterSpacing="2" />
+                        <Grid ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="1" FontSize="13" FontAttributes="Bold" TextColor="#FF6B35" />
+                            <Label Grid.Column="1" Text="Use the slider to select your current belt level."
+                                   FontSize="13" TextColor="#999999" LineBreakMode="WordWrap" />
+                        </Grid>
+                        <Grid ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="2" FontSize="13" FontAttributes="Bold" TextColor="#FF6B35" />
+                            <Label Grid.Column="1" Text="Choose Up To (include all lower belts) or From (current belt and above)."
+                                   FontSize="13" TextColor="#999999" LineBreakMode="WordWrap" />
+                        </Grid>
+                        <Grid ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="3" FontSize="13" FontAttributes="Bold" TextColor="#FF6B35" />
+                            <Label Grid.Column="1" Text="Press Start — a random technique appears every 25 seconds. Press Stop to end."
+                                   FontSize="13" TextColor="#999999" LineBreakMode="WordWrap" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Belt levels card -->
+                <Border BackgroundColor="#181818" Stroke="#242424" StrokeThickness="1" Margin="0,0,0,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Padding="16" Spacing="10">
+                        <Label Text="BELT LEVELS" FontSize="11" FontAttributes="Bold"
+                               TextColor="#555555" CharacterSpacing="2" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <BoxView Grid.Column="0" Color="#E8C300" WidthRequest="3" HeightRequest="40" CornerRadius="2" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Yellow belt" FontSize="13" FontAttributes="Bold" TextColor="#E0E0E0" />
+                                <Label Text="10 techniques" FontSize="11" TextColor="#555555" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <BoxView Grid.Column="0" Color="#E07000" WidthRequest="3" HeightRequest="40" CornerRadius="2" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Orange belt" FontSize="13" FontAttributes="Bold" TextColor="#E0E0E0" />
+                                <Label Text="13 techniques" FontSize="11" TextColor="#555555" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <BoxView Grid.Column="0" Color="#9340D6" WidthRequest="3" HeightRequest="40" CornerRadius="2" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Purple belt" FontSize="13" FontAttributes="Bold" TextColor="#E0E0E0" />
+                                <Label Text="15 techniques" FontSize="11" TextColor="#555555" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Disclaimer card -->
+                <Border BackgroundColor="#181818" Stroke="#242424" StrokeThickness="1" Margin="0,0,0,12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <VerticalStackLayout Padding="16" Spacing="8">
+                        <Label Text="DISCLAIMER" FontSize="11" FontAttributes="Bold"
+                               TextColor="#555555" CharacterSpacing="2" />
+                        <Label FontSize="13" TextColor="#999999" LineBreakMode="WordWrap" LineHeight="1.5">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="This app is " />
+                                    <Span Text="not" FontAttributes="Italic" />
+                                    <Span Text=" a replacement for studying under an actual instructor. It is intended as an additional resource to supplement your current Kenpo curriculum. Always train under proper supervision." />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

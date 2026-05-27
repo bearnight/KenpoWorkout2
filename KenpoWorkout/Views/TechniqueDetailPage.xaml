@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KenpoWorkout.ViewModels"
+             x:Class="KenpoWorkout.Views.TechniqueDetailPage"
+             x:DataType="vm:TechniqueDetailViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#0D0D0D"
+             Shell.BackButtonBehavior="{StaticResource DefaultBackButton}">
+
+    <VerticalStackLayout Padding="24" Spacing="20">
+
+        <!-- Belt badge -->
+        <Border HorizontalOptions="Start"
+                BackgroundColor="#1E1E1E"
+                Stroke="#2E2E2E"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <HorizontalStackLayout Spacing="8" Padding="12,6">
+                <Ellipse WidthRequest="10"
+                         HeightRequest="10"
+                         Fill="{Binding Technique.BeltDotHex}"
+                         VerticalOptions="Center" />
+                <Label Text="{Binding Technique.BeltLabel}"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Technique name -->
+        <Label Text="{Binding Technique.Name}"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="White"
+               LineBreakMode="WordWrap" />
+
+        <!-- Divider -->
+        <BoxView Color="#1E1E1E" HeightRequest="1" />
+
+        <!-- Description card -->
+        <Border BackgroundColor="#181818"
+                Stroke="#2A2A2A"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Padding="16" Spacing="6">
+                <Label Text="ATTACK / SITUATION"
+                       FontSize="11"
+                       FontAttributes="Bold"
+                       TextColor="#555555"
+                       CharacterSpacing="2" />
+                <Label Text="{Binding Technique.Description}"
+                       FontSize="15"
+                       TextColor="#CCCCCC"
+                       LineBreakMode="WordWrap"
+                       LineHeight="1.5" />
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

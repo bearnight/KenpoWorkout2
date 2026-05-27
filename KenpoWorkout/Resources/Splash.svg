@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+
+  <!--
+    Kenpo Universal Pattern — matched to reference image
+    On a filled orange shield background (matches first splash aesthetic)
+
+    Structure:
+      1. Orange shield/circle background
+      2. Outer ring circle
+      3. 8 radial lines from centre (+ and × combined)
+      4. Inner square connecting 4 cardinal points on a mid-radius circle
+      5. 4 overlapping circles (radius = mid-radius) creating the petal pattern
+      6. Small circles at all 8 outer endpoints
+      7. Centre dot
+  -->
+
+  <!-- Background circle fill -->
+  <circle cx="64" cy="64" r="62" fill="#FF6B35"/>
+
+  <!-- Outer ring -->
+  <circle cx="64" cy="64" r="58" fill="none" stroke="white" stroke-width="2.5"/>
+
+  <!-- 8 radial lines — full diameter, passing through centre -->
+  <!-- Horizontal -->
+  <line x1="6"    y1="64"    x2="122"   y2="64"    stroke="white" stroke-width="1.8"/>
+  <!-- Vertical -->
+  <line x1="64"   y1="6"     x2="64"    y2="122"   stroke="white" stroke-width="1.8"/>
+  <!-- Diagonal NW–SE  sin/cos 45° × 58 = 41.01 -->
+  <line x1="22.99" y1="22.99" x2="105.01" y2="105.01" stroke="white" stroke-width="1.8"/>
+  <!-- Diagonal NE–SW -->
+  <line x1="105.01" y1="22.99" x2="22.99" y2="105.01" stroke="white" stroke-width="1.8"/>
+
+  <!--
+    Inner square: connecting cardinal intercepts at r=36 from centre
+    Top(64,28) Right(100,64) Bottom(64,100) Left(28,64)
+  -->
+  <polygon points="64,28 100,64 64,100 28,64"
+           fill="none" stroke="white" stroke-width="1.8"
+           stroke-linejoin="round"/>
+
+  <!--
+    4 overlapping circles creating the petal/vesica pattern.
+    Each circle has radius=36, centred on one of the 4 cardinal
+    intercept points. Their overlaps form the 4 lens/petal shapes
+    visible in the reference image.
+    Centre: top(64,28), right(100,64), bottom(64,100), left(28,64)
+  -->
+  <circle cx="64"  cy="28"  r="36" fill="none" stroke="white" stroke-width="1.8"/>
+  <circle cx="100" cy="64"  r="36" fill="none" stroke="white" stroke-width="1.8"/>
+  <circle cx="64"  cy="100" r="36" fill="none" stroke="white" stroke-width="1.8"/>
+  <circle cx="28"  cy="64"  r="36" fill="none" stroke="white" stroke-width="1.8"/>
+
+  <!-- Small circles at all 8 outer endpoints (r=58 from centre) -->
+  <!-- Cardinal: right, top, left, bottom -->
+  <circle cx="122"   cy="64"    r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <circle cx="64"    cy="6"     r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <circle cx="6"     cy="64"    r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <circle cx="64"    cy="122"   r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <!-- Diagonal: NE, NW, SW, SE  (64 ± 41.01) -->
+  <circle cx="105.01" cy="22.99" r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <circle cx="22.99"  cy="22.99" r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <circle cx="22.99"  cy="105.01" r="5" fill="none" stroke="white" stroke-width="1.6"/>
+  <circle cx="105.01" cy="105.01" r="5" fill="none" stroke="white" stroke-width="1.6"/>
+
+  <!-- Centre dot -->
+  <circle cx="64" cy="64" r="4" fill="white"/>
+  <circle cx="64" cy="64" r="2" fill="#FF6B35"/>
+
+</svg>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:KenpoWorkout.Views"
+       x:Class="KenpoWorkout.AppShell"
+       Shell.NavBarIsVisible="False">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <!-- Tab bar colors -->
+            <Color x:Key="ShellBackgroundColor">#0D0D0D</Color>
+            <Color x:Key="ShellForegroundColor">#555555</Color>
+            <Color x:Key="ShellTabColor">#FF6B35</Color>
+            <Color x:Key="ShellUnselectedColor">#555555</Color>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <Shell.StyleClass>AppShell</Shell.StyleClass>
+
+    <TabBar Shell.TabBarBackgroundColor="#0D0D0D"
+            Shell.TabBarForegroundColor="#FF6B35"
+            Shell.TabBarUnselectedColor="#555555"
+            Shell.TabBarTitleColor="#FF6B35">
+
+        <Tab Title="Techniques" Icon="icon_list.png">
+            <ShellContent ContentTemplate="{DataTemplate views:TechniquesPage}"
+                          Route="TechniquesPage" />
+        </Tab>
+
+        <Tab Title="Workout" Icon="icon_flame.png">
+            <ShellContent ContentTemplate="{DataTemplate views:WorkoutPage}"
+                          Route="WorkoutPage" />
+        </Tab>
+
+        <Tab Title="About" Icon="icon_info.png">
+            <ShellContent ContentTemplate="{DataTemplate views:AboutPage}"
+                          Route="AboutPage" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

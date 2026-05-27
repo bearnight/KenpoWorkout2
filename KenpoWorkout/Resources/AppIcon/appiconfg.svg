@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+
+  <!--
+    Ed Parker's Kenpo Universal Pattern
+    Elements:
+      • Large outer circle
+      • 8-angle star: addition sign (+) overlaid with multiplication sign (×)
+      • Centre diamond (rotated square)
+      • 4 medium circles at the cardinal intercepts
+      • 4 small circles at the diagonal intercepts
+      • Inner mid-radius circles where lines cross diamond vertices
+      • Centre dot
+    Colors: white strokes + FF6B35 accent on transparent bg
+    (MAUI splash applies Color="#0D0D0D" as background at build time)
+  -->
+
+  <!-- ── Outer circle ─────────────────────────────────────── -->
+  <circle cx="64" cy="64" r="58"
+          fill="none"
+          stroke="#FF6B35"
+          stroke-width="2.5" />
+
+  <!-- ── 8 direction lines (+ over ×) ────────────────────── -->
+  <!-- Horizontal -->
+  <line x1="6"      y1="64"     x2="122"    y2="64"     stroke="white" stroke-width="1.4" />
+  <!-- Vertical -->
+  <line x1="64"     y1="6"      x2="64"     y2="122"    stroke="white" stroke-width="1.4" />
+  <!-- Diagonal NW–SE -->
+  <line x1="22.98"  y1="22.98"  x2="105.02" y2="105.02" stroke="white" stroke-width="1.4" />
+  <!-- Diagonal NE–SW -->
+  <line x1="105.02" y1="22.98"  x2="22.98"  y2="105.02" stroke="white" stroke-width="1.4" />
+
+  <!-- ── Centre diamond ───────────────────────────────────── -->
+  <polygon points="64,44 84,64 64,84 44,64"
+           fill="none"
+           stroke="#FF6B35"
+           stroke-width="1.8"
+           stroke-linejoin="round" />
+
+  <!-- ── 4 medium circles at cardinal intercepts ─────────── -->
+  <circle cx="64"     cy="16"     r="7" fill="none" stroke="white" stroke-width="1.4" />
+  <circle cx="64"     cy="112"    r="7" fill="none" stroke="white" stroke-width="1.4" />
+  <circle cx="16"     cy="64"     r="7" fill="none" stroke="white" stroke-width="1.4" />
+  <circle cx="112"    cy="64"     r="7" fill="none" stroke="white" stroke-width="1.4" />
+
+  <!-- ── 4 small circles at diagonal intercepts ──────────── -->
+  <circle cx="22.98"  cy="22.98"  r="5" fill="none" stroke="white" stroke-width="1.2" />
+  <circle cx="105.02" cy="22.98"  r="5" fill="none" stroke="white" stroke-width="1.2" />
+  <circle cx="22.98"  cy="105.02" r="5" fill="none" stroke="white" stroke-width="1.2" />
+  <circle cx="105.02" cy="105.02" r="5" fill="none" stroke="white" stroke-width="1.2" />
+
+  <!-- ── Inner circles at diamond vertices (mid-radius) ───── -->
+  <circle cx="64" cy="32" r="4" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+  <circle cx="64" cy="96" r="4" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+  <circle cx="32" cy="64" r="4" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+  <circle cx="96" cy="64" r="4" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+
+  <!-- ── Centre dot ───────────────────────────────────────── -->
+  <circle cx="64" cy="64" r="4.5" fill="#FF6B35" />
+  <circle cx="64" cy="64" r="2"   fill="white" />
+
+</svg>

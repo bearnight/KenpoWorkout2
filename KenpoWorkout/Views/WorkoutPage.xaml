@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KenpoWorkout.ViewModels"
+             x:Class="KenpoWorkout.Views.WorkoutPage"
+             x:DataType="vm:WorkoutViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{Binding PageBackground}">
+
+    <ContentPage.Resources>
+        <Style x:Key="ModePill" TargetType="Button">
+            <Setter Property="HeightRequest" Value="34" />
+            <Setter Property="CornerRadius" Value="17" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="BorderWidth" Value="1.5" />
+            <Setter Property="Padding" Value="14,0" />
+        </Style>
+        <Style x:Key="ActionBtn" TargetType="Button">
+            <Setter Property="HeightRequest" Value="52" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+
+        <!-- ── Belt badge + mode pills ── -->
+        <Grid Grid.Row="0" Padding="16,14,16,8" ColumnDefinitions="*,Auto">
+
+            <Border Grid.Column="0"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    BackgroundColor="#1E1E1E"
+                    Stroke="#2E2E2E"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="8" Padding="10,6">
+                    <Ellipse WidthRequest="10"
+                             HeightRequest="10"
+                             Fill="{Binding BeltDotColor}"
+                             VerticalOptions="Center" />
+                    <Label Text="{Binding BeltBadgeLabel}"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                <Button Text="Up To"
+                        Style="{StaticResource ModePill}"
+                        BackgroundColor="{Binding ModeIsFrom, Converter={StaticResource InverseBoolToColorConverter}, ConverterParameter='#333333|Transparent'}"
+                        TextColor="{Binding ModeIsFrom, Converter={StaticResource InverseBoolToColorConverter}, ConverterParameter='White|#888888'}"
+                        BorderColor="{Binding ModeIsFrom, Converter={StaticResource InverseBoolToColorConverter}, ConverterParameter='#555555|#333333'}"
+                        Command="{Binding SelectUpToCommand}" />
+                <Button Text="From"
+                        Style="{StaticResource ModePill}"
+                        BackgroundColor="{Binding ModeIsFrom, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#333333|Transparent'}"
+                        TextColor="{Binding ModeIsFrom, Converter={StaticResource BoolToColorConverter}, ConverterParameter='White|#888888'}"
+                        BorderColor="{Binding ModeIsFrom, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#555555|#333333'}"
+                        Command="{Binding SelectFromCommand}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- ── Belt slider ── -->
+        <VerticalStackLayout Grid.Row="1" Padding="16,0,16,12" Spacing="4">
+            <Grid ColumnDefinitions="*,*,*">
+                <Label Grid.Column="0" Text="Yellow" FontSize="11" TextColor="#666666" HorizontalOptions="Start" />
+                <Label Grid.Column="1" Text="Orange" FontSize="11" TextColor="#666666" HorizontalOptions="Center" />
+                <Label Grid.Column="2" Text="Purple" FontSize="11" TextColor="#666666" HorizontalOptions="End" />
+            </Grid>
+            <Slider Minimum="0"
+                    Maximum="2"
+                    Value="{Binding BeltIndex}"
+                    MinimumTrackColor="#888888"
+                    MaximumTrackColor="#2A2A2A"
+                    ThumbColor="White" />
+        </VerticalStackLayout>
+
+        <!-- ── Technique card ── -->
+        <Border Grid.Row="2"
+                Margin="16,0"
+                BackgroundColor="#181818"
+                Stroke="#2A2A2A"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="18" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Padding="20" VerticalOptions="Center" Spacing="10">
+                <Label Text="{Binding TechniqueBeltLabel}"
+                       FontSize="11"
+                       FontAttributes="Bold"
+                       TextColor="#666666"
+                       CharacterSpacing="2" />
+                <Label Text="{Binding TechniqueName}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       LineBreakMode="WordWrap" />
+                <Label Text="{Binding TechniqueDesc}"
+                       FontSize="13"
+                       TextColor="#888888"
+                       LineBreakMode="WordWrap"
+                       LineHeight="1.5" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- ── Countdown (visible while running) ── -->
+        <VerticalStackLayout Grid.Row="3"
+                             IsVisible="{Binding IsRunning}"
+                             HorizontalOptions="Center"
+                             Padding="0,12"
+                             Spacing="2">
+            <Label Text="{Binding CountdownText}"
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+            <Label Text="NEXT TECHNIQUE IN"
+                   FontSize="11"
+                   TextColor="#555555"
+                   CharacterSpacing="2"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- ── Action buttons ── -->
+        <Grid Grid.Row="4" Padding="16,8,16,20" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="▶  Start"
+                    Style="{StaticResource ActionBtn}"
+                    BackgroundColor="White"
+                    TextColor="Black"
+                    IsVisible="{Binding IsRunning, Converter={StaticResource InverseBoolConverter}}"
+                    Command="{Binding StartCommand}" />
+            <Button Grid.Column="1"
+                    Text="■  Stop"
+                    Style="{StaticResource ActionBtn}"
+                    BackgroundColor="#CC3322"
+                    TextColor="White"
+                    IsVisible="{Binding IsRunning}"
+                    Command="{Binding StopCommand}" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

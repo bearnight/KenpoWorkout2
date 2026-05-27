@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1024" height="1024" viewBox="0 0 1024 1024"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Kenpo Workout App Icon Foreground</title>
+  <desc id="desc">White geometric "K" monogram on transparent background for adaptive foreground use.</desc>
+
+  <!-- Transparent background kept intentionally omitted for adaptive foreground usage -->
+  <g transform="translate(160,120)" stroke="#FFFFFF" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Vertical stem -->
+    <path d="M120 40 L120 760" />
+    <!-- Upper arm -->
+    <path d="M120 210 L560 40" />
+    <!-- Lower arm -->
+    <path d="M120 400 L560 760" />
+  </g>
+</svg>
